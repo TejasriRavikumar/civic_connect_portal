@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body bg-bg-light dark:bg-bg-dark text-ink dark:text-slate-100 transition-colors duration-300;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Glass panel utility */
+.glass {
+  @apply bg-surface-light dark:bg-surface-dark backdrop-blur-xl border border-white/40 dark:border-white/10;
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 2px solid #4F46E5;
+  outline-offset: 2px;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(55, 48, 163, 0.3);
+  border-radius: 999px;
+}

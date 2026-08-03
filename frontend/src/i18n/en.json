@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "lostFound": "Lost & Found",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "landing": {
+    "badge": "A public grievance service, built for every citizen",
+    "titleLine1": "Report an issue.",
+    "titleLine2": "In your own language.",
+    "subtitle": "Choose the language you're most comfortable with. Everything after this — forms, AI assistance, and updates from your local authority — follows in that language.",
+    "skip": "Skip and continue in English",
+    "alreadyRegistered": "Already registered?",
+    "signIn": "Sign in",
+    "features": {
+      "location": { "title": "Location-matched routing", "desc": "Your complaint reaches the exact authority responsible for your area — automatically." },
+      "ai": { "title": "AI-assisted reporting", "desc": "Speak or type naturally. The assistant structures your complaint and flags emergencies instantly." },
+      "sla": { "title": "3–5 day resolution SLA", "desc": "Every complaint carries a tracked deadline. You always know where things stand." },
+      "credits": { "title": "Accountable authorities", "desc": "Departments are recognized for resolving issues on time — performance is visible." }
+    }
+  },
+  "auth": {
+    "welcomeBack": "Welcome back",
+    "loginSubtitle": "Sign in to track your complaints and updates.",
+    "email": "Email address",
+    "password": "Password",
+    "signIn": "Sign in",
+    "newHere": "New here?",
+    "createAccount": "Create an account",
+    "createTitle": "Create your account",
+    "registerSubtitle": "Set up access as a citizen or as a department authority.",
+    "citizen": "Citizen",
+    "authority": "Authority",
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "department": "Select department",
+    "passwordHint": "Password (min. 8 characters)",
+    "alreadyHaveAccount": "Already have an account?"
+  },
+  "dashboard": {
+    "welcomeBack": "Welcome back",
+    "citizenSubtitle": "Here's what's happening with your reports.",
+    "totalComplaints": "Total complaints",
+    "active": "Active",
+    "resolved": "Resolved",
+    "emergency": "Emergency",
+    "reportByCategory": "Report by category",
+    "yourComplaints": "Your complaints",
+    "newComplaint": "New complaint",
+    "departmentQueue": "Department queue",
+    "authoritySubtitle": "Complaints assigned to your department",
+    "total": "Total",
+    "pending": "Pending",
+    "inProgress": "In progress",
+    "overdue": "Overdue",
+    "assignedComplaints": "Assigned complaints"
+  },
+  "common": {
+    "loading": "Loading...",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "noResultsTitle": "Nothing here yet",
+    "back": "Back"
+  }
+}

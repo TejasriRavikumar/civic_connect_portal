@@ -1,0 +1,164 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CITIZEN
+  AUTHORITY
+  ADMIN
+}
+
+enum ComplaintStatus {
+  SUBMITTED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+  ESCALATED
+}
+
+enum UrgencyLevel {
+  LOW
+  MEDIUM
+  HIGH
+  EMERGENCY
+}
+
+enum ItemType {
+  LOST
+  FOUND
+}
+
+enum ItemStatus {
+  OPEN
+  CLAIMED
+  RETURNED
+}
+
+enum ClaimStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id            String   @id @default(uuid())
+  name          String
+  email         String   @unique
+  password      String
+  role          Role     @default(CITIZEN)
+  preferredLang String   @default("en")
+  phone         String?
+  createdAt     DateTime @default(now())
+
+  // Authority-only fields
+  departmentId  String?
+  department    Department? @relation(fields: [departmentId], references: [id])
+
+  complaintsRaised   Complaint[]      @relation("CitizenComplaints")
+  complaintsAssigned Complaint[]      @relation("AuthorityComplaints")
+  itemsPosted        LostFoundItem[]  @relation("ItemPoster")
+  claimsMade         Claim[]          @relation("Claimant")
+  chatMessages       ChatMessage[]
+  credits            Credit[]
+}
+
+model Department {
+  id        String   @id @default(uuid())
+  name      String   @unique   // Municipal, Police, Women Safety, Cyber, etc.
+  region    String?
+  createdAt DateTime @default(now())
+
+  authorities User[]
+  complaints  Complaint[]
+}
+
+model Complaint {
+  id            String          @id @default(uuid())
+  title         String
+  description   String
+  category      String
+  urgency       UrgencyLevel    @default(MEDIUM)
+  status        ComplaintStatus @default(SUBMITTED)
+  location      String
+  latitude      Float?
+  longitude     Float?
+
+  citizenId     String
+  citizen       User            @relation("CitizenComplaints", fields: [citizenId], references: [id])
+
+  departmentId  String
+  department    Department      @relation(fields: [departmentId], references: [id])
+
+  authorityId   String?
+  authority     User?           @relation("AuthorityComplaints", fields: [authorityId], references: [id])
+
+  slaDeadline   DateTime
+  resolvedAt    DateTime?
+  aiSummary     String?
+
+  chatMessages  ChatMessage[]
+  credit        Credit?
+
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model LostFoundItem {
+  id          String     @id @default(uuid())
+  type        ItemType
+  description String
+  location    String
+  contactInfo String
+  imageUrl    String?
+  status      ItemStatus @default(OPEN)
+
+  postedById  String
+  postedBy    User       @relation("ItemPoster", fields: [postedById], references: [id])
+
+  claims      Claim[]
+  createdAt   DateTime   @default(now())
+}
+
+model Claim {
+  id          String      @id @default(uuid())
+  itemId      String
+  item        LostFoundItem @relation(fields: [itemId], references: [id])
+
+  claimantId  String
+  claimant    User        @relation("Claimant", fields: [claimantId], references: [id])
+
+  proofText   String?
+  proofImage  String?
+  status      ClaimStatus @default(PENDING)
+  createdAt   DateTime    @default(now())
+}
+
+model ChatMessage {
+  id          String    @id @default(uuid())
+  complaintId String
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+
+  senderId    String
+  sender      User      @relation(fields: [senderId], references: [id])
+
+  message     String
+  isAiDraft   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
+
+model Credit {
+  id          String    @id @default(uuid())
+  authorityId String
+  authority   User      @relation(fields: [authorityId], references: [id])
+
+  complaintId String    @unique
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+
+  points      Int
+  createdAt   DateTime  @default(now())
+}
