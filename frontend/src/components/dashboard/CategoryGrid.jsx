@@ -1,18 +1,20 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Building2, Shield, HeartHandshake, Wifi, Landmark, Trash2 } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 const categories = [
-  { key: "Municipal", label: "Municipal", icon: Building2, color: "#3730A3" },
-  { key: "Police", label: "Police", icon: Shield, color: "#1E3A8A" },
-  { key: "Women Safety", label: "Women Safety", icon: HeartHandshake, color: "#DB2777" },
-  { key: "Cyber Crime", label: "Cyber Crime", icon: Wifi, color: "#0EA773" },
-  { key: "Public Works", label: "Public Works", icon: Landmark, color: "#B45309" },
-  { key: "Sanitation", label: "Sanitation", icon: Trash2, color: "#0891B2" },
+  { key: "Municipal", icon: Building2, color: "#3730A3" },
+  { key: "Police", icon: Shield, color: "#1E3A8A" },
+  { key: "Women Safety", icon: HeartHandshake, color: "#DB2777" },
+  { key: "Cyber Crime", icon: Wifi, color: "#0EA773" },
+  { key: "Public Works", icon: Landmark, color: "#B45309" },
+  { key: "Sanitation", icon: Trash2, color: "#0891B2" },
 ];
 
 export default function CategoryGrid() {
   const navigate = useNavigate();
+  const { tDynamic } = useLanguage();
 
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -33,7 +35,7 @@ export default function CategoryGrid() {
           >
             <cat.icon size={22} strokeWidth={1.75} style={{ color: cat.color }} />
           </div>
-          <span className="text-xs font-medium">{cat.label}</span>
+          <span className="text-xs font-medium">{tDynamic("category", cat.key)}</span>
         </motion.button>
       ))}
     </div>

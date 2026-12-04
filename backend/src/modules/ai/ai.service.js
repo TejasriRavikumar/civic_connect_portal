@@ -3,7 +3,7 @@ const { ANTHROPIC_API_KEY } = require("../../config/env");
 
 const client = ANTHROPIC_API_KEY ? new Anthropic({ apiKey: ANTHROPIC_API_KEY }) : null;
 
-// ---- Fallback: rule-based urgency detection (used if no API key or call fails) ----
+// ---- Fallback: rule-based urgency detection ----
 const EMERGENCY_KEYWORDS = [
   "fire", "attack", "assault", "bleeding", "unconscious", "weapon", "kidnap",
   "murder", "rape", "explosion", "life threat", "dying", "emergency",
@@ -20,12 +20,12 @@ function ruleBasedUrgency(text) {
   return "MEDIUM";
 }
 
-// ---- Language detection: script-based heuristic, no API call needed ----
+// ---- Language detection ----
 const SCRIPT_RANGES = {
-  hi: /[\u0900-\u097F]/, // Devanagari
-  ta: /[\u0B80-\u0BFF]/, // Tamil
-  te: /[\u0C00-\u0C7F]/, // Telugu
-  kn: /[\u0C80-\u0CFF]/, // Kannada
+  hi: /[\u0900-\u097F]/,
+  ta: /[\u0B80-\u0BFF]/,
+  te: /[\u0C00-\u0C7F]/,
+  kn: /[\u0C80-\u0CFF]/,
 };
 
 async function detectLanguage(text) {
@@ -35,7 +35,7 @@ async function detectLanguage(text) {
   return "en";
 }
 
-// ---- Urgency classification via Claude, with rule-based fallback ----
+// ---- Urgency classification ----
 async function classifyUrgency(text, language = "en") {
   if (!client) {
     return ruleBasedUrgency(text);
@@ -69,7 +69,7 @@ Complaint text: "${text}"`,
   }
 }
 
-// ---- Structured report generation from a chat conversation ----
+// ---- Category inference (used by both summary and intake fallbacks) ----
 const CATEGORY_KEYWORDS = {
   Police: ["theft", "robbery", "assault", "crime", "stolen", "attack"],
   "Women Safety": ["harassment", "stalk", "unsafe", "woman", "women"],
@@ -86,7 +86,7 @@ function ruleBasedCategory(text) {
   return "General";
 }
 
-// Fallback used when the Anthropic API is unavailable (no key, no billing, or a failed call)
+// ---- Chat-to-report summary ----
 function ruleBasedSummary(chatMessages) {
   const citizenMessages = chatMessages
     .filter((m) => m.sender?.role === "CITIZEN")
@@ -100,7 +100,7 @@ function ruleBasedSummary(chatMessages) {
     category: ruleBasedCategory(fullText),
     urgency: ruleBasedUrgency(fullText),
     keyDetails: citizenMessages.slice(0, 4),
-    aiGenerated: false, // frontend can use this to show "basic summary" instead of "AI summary"
+    aiGenerated: false,
   };
 }
 
@@ -141,4 +141,77 @@ ${transcript}`,
   }
 }
 
-module.exports = { classifyUrgency, detectLanguage, generateComplaintSummary };
+// ---- Conversational complaint intake (voice/chat assistant) ----
+const INTAKE_CATEGORIES = ["Municipal", "Police", "Women Safety", "Cyber Crime", "Public Works", "Sanitation"];
+
+function ruleBasedIntake(conversation) {
+  const userTurns = conversation.filter((m) => m.role === "user").map((m) => m.text);
+
+  if (userTurns.length === 0) {
+    return { done: false, reply: "Please tell me what happened." };
+  }
+  if (userTurns.length === 1) {
+    return { done: false, reply: "Where did this happen, and is anyone in immediate danger?" };
+  }
+
+  const fullText = userTurns.join(" ");
+  return {
+    done: true,
+    title: fullText.slice(0, 60),
+    description: fullText,
+    category: ruleBasedCategory(fullText),
+    reply: "Thank you. I've prepared your complaint — please review it before submitting.",
+  };
+}
+
+async function conductIntake(conversation) {
+  if (!client) {
+    return ruleBasedIntake(conversation);
+  }
+
+  const transcript = conversation.map((m) => `${m.role}: ${m.text}`).join("\n");
+
+  try {
+    const response = await client.messages.create({
+      model: "claude-haiku-4-5-20251001",
+      max_tokens: 300,
+      messages: [
+        {
+          role: "user",
+          content: `You are a calm, patient assistant helping a citizen file a civic complaint by conversation. This is especially for emergencies or citizens who struggle with forms — keep questions extremely short and simple, ONE at a time, and respond in the SAME language the citizen is using (any Indian language or English). Never ask more than 4 questions total.
+
+Once you have enough information (what happened, where, how urgent), respond with ONLY this JSON, no explanation, no markdown fences:
+{"done": true, "title": "short title", "description": "1-3 sentence description", "category": "one of exactly: Municipal, Police, Women Safety, Cyber Crime, Public Works, Sanitation", "reply": "a short reassuring closing message in the citizen's language"}
+
+If you still need more information, respond with ONLY this JSON:
+{"done": false, "reply": "your next short question, in the citizen's language"}
+
+Conversation so far:
+${transcript}
+
+Respond with ONLY the JSON.`,
+        },
+      ],
+    });
+
+    const raw = response.content[0]?.text?.trim();
+    const cleaned = raw.replace(/^```json\s*/i, "").replace(/```\s*$/, "").trim();
+    const parsed = JSON.parse(cleaned);
+
+    if (parsed.done && !INTAKE_CATEGORIES.includes(parsed.category)) {
+      parsed.category = ruleBasedCategory(parsed.description || "");
+    }
+
+    return parsed;
+  } catch (err) {
+    console.error("AI intake failed, falling back to rule-based:", err.message);
+    return ruleBasedIntake(conversation);
+  }
+}
+
+module.exports = {
+  classifyUrgency,
+  detectLanguage,
+  generateComplaintSummary,
+  conductIntake,
+};

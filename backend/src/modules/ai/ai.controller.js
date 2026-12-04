@@ -24,4 +24,17 @@ async function summarize(req, res, next) {
   }
 }
 
-module.exports = { classify, summarize };
+async function intake(req, res, next) {
+  try {
+    const { conversation } = req.body;
+    if (!Array.isArray(conversation) || conversation.length === 0) {
+      return res.status(400).json({ message: "Conversation is required" });
+    }
+    const result = await aiService.conductIntake(conversation);
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { classify, summarize, intake };

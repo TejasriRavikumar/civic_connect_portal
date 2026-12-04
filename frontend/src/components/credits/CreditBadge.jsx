@@ -1,7 +1,10 @@
 import { Award } from "lucide-react";
 import { motion } from "framer-motion";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function CreditBadge({ points }) {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -13,7 +16,7 @@ export default function CreditBadge({ points }) {
       </div>
       <div>
         <p className="text-lg font-display font-semibold leading-none">{points}</p>
-        <p className="text-xs text-ink/50 dark:text-slate-400">Credits earned</p>
+        <p className="text-xs text-ink/50 dark:text-slate-400">{t("credits.earned")}</p>
       </div>
     </motion.div>
   );

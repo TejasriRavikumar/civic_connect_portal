@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { User, Mail, Phone, Building2, ShieldCheck, Save, Award } from "lucide-react";
+import { User, Mail, Phone, Building2, ShieldCheck, Save } from "lucide-react";
 import GlassCard from "../components/common/GlassCard";
 import Button from "../components/common/Button";
 import CreditBadge from "../components/credits/CreditBadge";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../components/common/Toast";
-import { SUPPORTED_LANGUAGES } from "../context/LanguageContext";
+import { useLanguage, SUPPORTED_LANGUAGES } from "../context/LanguageContext";
 import axiosInstance from "../api/axiosInstance";
 import { getMyCredits } from "../api/credits.api";
-import { useEffect } from "react";
 
 export default function Profile() {
-  const { user, token } = useAuth();
+  const { user } = useAuth();
+  const { selectLanguage } = useLanguage();
   const { showToast } = useToast();
 
   const [form, setForm] = useState({
@@ -34,6 +34,10 @@ export default function Profile() {
     setLoading(true);
     try {
       await axiosInstance.put("/users/me", form);
+
+      // Switch the whole UI to the newly saved language immediately
+      selectLanguage(form.preferredLang);
+
       const updatedUser = { ...user, ...form };
       localStorage.setItem("user", JSON.stringify(updatedUser));
       showToast("Profile updated", "success");
@@ -55,9 +59,7 @@ export default function Profile() {
         </p>
       </motion.div>
 
-      {user.role === "AUTHORITY" && credits && (
-        <CreditBadge points={credits.total} />
-      )}
+      {user.role === "AUTHORITY" && credits && <CreditBadge points={credits.total} />}
 
       <GlassCard hover={false}>
         <div className="flex items-center gap-3 mb-6 pb-6 border-b border-black/5 dark:border-white/10">
@@ -128,7 +130,9 @@ export default function Profile() {
               className="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow appearance-none"
             >
               {SUPPORTED_LANGUAGES.map((lang) => (
-                <option key={lang.code} value={lang.code}>{lang.native} — {lang.label}</option>
+                <option key={lang.code} value={lang.code}>
+                  {lang.native} — {lang.label}
+                </option>
               ))}
             </select>
           </div>

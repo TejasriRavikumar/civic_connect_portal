@@ -13,6 +13,8 @@ const chatRoutes = require("./modules/chat/chat.routes");
 const aiRoutes = require("./modules/ai/ai.routes");
 const creditRoutes = require("./modules/credits/credit.routes");
 const departmentRoutes = require("./modules/departments/department.routes");
+const adminRoutes = require("./modules/admin/admin.routes");
+
 
 const app = express();
 
@@ -29,6 +31,8 @@ app.use("/api/credits", creditRoutes);
 app.use("/api/departments", departmentRoutes);
 app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
 app.use("/api/uploads", uploadRoutes);
+app.use("/api/admin", adminRoutes);
+
 
 app.get("/health", (req, res) => res.json({ status: "ok" }));
 

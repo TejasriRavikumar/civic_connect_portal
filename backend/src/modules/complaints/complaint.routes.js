@@ -9,5 +9,8 @@ router.get("/mine", authenticate, authorize("CITIZEN"), complaintController.myCo
 router.get("/department", authenticate, authorize("AUTHORITY"), complaintController.departmentComplaints);
 router.get("/:id", authenticate, complaintController.getOne);
 router.patch("/:id/status", authenticate, authorize("AUTHORITY"), complaintController.updateStatus);
+router.patch("/:id/resolve", authenticate, authorize("AUTHORITY"), complaintController.resolve);
+router.patch("/:id/confirm", authenticate, authorize("CITIZEN"), complaintController.confirm);
+router.patch("/:id/dispute", authenticate, authorize("CITIZEN"), complaintController.dispute);
 
 module.exports = router;

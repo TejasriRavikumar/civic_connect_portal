@@ -18,12 +18,26 @@ async function getAuthorityCredits(authorityId) {
   return { total, history: credits };
 }
 
+// One row per authority in the department, with their summed points.
+// Authorities with no credits yet still show up with 0.
 async function getDepartmentLeaderboard(departmentId) {
-  return prisma.credit.findMany({
-    where: { authority: { departmentId } },
-    include: { authority: { select: { name: true } } },
-    orderBy: { points: "desc" },
+  const authorities = await prisma.user.findMany({
+    where: { departmentId, role: "AUTHORITY" },
+    select: {
+      id: true,
+      name: true,
+      credits: { select: { points: true } },
+    },
   });
+
+  return authorities
+    .map((a) => ({
+      id: a.id,
+      name: a.name,
+      points: a.credits.reduce((sum, c) => sum + c.points, 0),
+      resolved: a.credits.length,
+    }))
+    .sort((x, y) => y.points - x.points || x.name.localeCompare(y.name));
 }
 
 module.exports = { awardCredit, getAuthorityCredits, getDepartmentLeaderboard };

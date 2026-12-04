@@ -39,7 +39,7 @@
     "alreadyHaveAccount": "Already have an account?"
   },
   "dashboard": {
-    "welcomeBack": "Welcome back",
+    "welcomeName": "Welcome back, {name}",
     "citizenSubtitle": "Here's what's happening with your reports.",
     "totalComplaints": "Total complaints",
     "active": "Active",
@@ -56,10 +56,55 @@
     "overdue": "Overdue",
     "assignedComplaints": "Assigned complaints"
   },
+  "status": {
+    "SUBMITTED": "Submitted",
+    "IN_PROGRESS": "In progress",
+    "PENDING_VERIFICATION": "Awaiting your confirmation",
+    "RESOLVED": "Resolved",
+    "CLOSED": "Closed",
+    "ESCALATED": "Under admin review"
+  },
+  "urgency": {
+    "EMERGENCY": "Emergency",
+    "HIGH": "High",
+    "MEDIUM": "Medium",
+    "LOW": "Low"
+  },
+  "category": {
+    "Municipal": "Municipal",
+    "Police": "Police",
+    "Women Safety": "Women Safety",
+    "Cyber Crime": "Cyber Crime",
+    "Public Works": "Public Works",
+    "Sanitation": "Sanitation",
+    "General": "General"
+  },
+  "complaint": {
+    "daysLeft": "{n}d left",
+    "overdue": "Overdue",
+    "noComplaintsTitle": "No complaints yet",
+    "noComplaintsDesc": "Once you report an issue, you'll be able to track its progress here.",
+    "noAssignedTitle": "No complaints assigned",
+    "noAssignedDesc": "New complaints for your department will appear here."
+  },
+  "credits": {
+    "earned": "Credits earned",
+    "leaderboard": "Department leaderboard",
+    "noneTitle": "No credits yet",
+    "noneDesc": "Resolve complaints within SLA to start earning department credits.",
+    "points": "{n} pts"
+  },
+  "toast": {
+    "signedIn": "Signed in successfully",
+    "accountCreated": "Account created",
+    "profileUpdated": "Profile updated",
+    "genericError": "Something went wrong. Try again."
+  },
   "common": {
     "loading": "Loading...",
     "submit": "Submit",
     "cancel": "Cancel",
+    "save": "Save changes",
     "noResultsTitle": "Nothing here yet",
     "back": "Back"
   }

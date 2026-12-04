@@ -16,6 +16,7 @@ enum Role {
 enum ComplaintStatus {
   SUBMITTED
   IN_PROGRESS
+  PENDING_VERIFICATION
   RESOLVED
   CLOSED
   ESCALATED
@@ -45,6 +46,12 @@ enum ClaimStatus {
   REJECTED
 }
 
+enum AdminAction {
+  DISPUTE_APPROVED
+  DISPUTE_REJECTED
+  REASSIGNED
+}
+
 model User {
   id            String   @id @default(uuid())
   name          String
@@ -55,7 +62,6 @@ model User {
   phone         String?
   createdAt     DateTime @default(now())
 
-  // Authority-only fields
   departmentId  String?
   department    Department? @relation(fields: [departmentId], references: [id])
 
@@ -65,11 +71,13 @@ model User {
   claimsMade         Claim[]          @relation("Claimant")
   chatMessages       ChatMessage[]
   credits            Credit[]
+  feedbackGiven      Feedback[]       @relation("FeedbackByCitizen")
+  adminActions       AdminActionLog[] @relation("AdminActor")
 }
 
 model Department {
   id        String   @id @default(uuid())
-  name      String   @unique   // Municipal, Police, Women Safety, Cyber, etc.
+  name      String   @unique
   region    String?
   createdAt DateTime @default(now())
 
@@ -84,9 +92,12 @@ model Complaint {
   category      String
   urgency       UrgencyLevel    @default(MEDIUM)
   status        ComplaintStatus @default(SUBMITTED)
+
   location      String
   latitude      Float?
   longitude     Float?
+  locality      String?
+  district      String?
 
   citizenId     String
   citizen       User            @relation("CitizenComplaints", fields: [citizenId], references: [id])
@@ -101,8 +112,16 @@ model Complaint {
   resolvedAt    DateTime?
   aiSummary     String?
 
+  // Resolution-proof / accountability fields
+  resolutionProofImage String?
+  resolutionReport      String?
+  citizenConfirmedAt    DateTime?
+  disputeReason          String?
+
   chatMessages  ChatMessage[]
   credit        Credit?
+  feedback      Feedback?
+  adminActions  AdminActionLog[]
 
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
@@ -161,4 +180,30 @@ model Credit {
 
   points      Int
   createdAt   DateTime  @default(now())
+}
+
+model Feedback {
+  id          String    @id @default(uuid())
+  complaintId String    @unique
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+
+  citizenId   String
+  citizen     User      @relation("FeedbackByCitizen", fields: [citizenId], references: [id])
+
+  rating      Int       // 1–5
+  review      String?
+  createdAt   DateTime  @default(now())
+}
+
+model AdminActionLog {
+  id          String      @id @default(uuid())
+  adminId     String
+  admin       User        @relation("AdminActor", fields: [adminId], references: [id])
+
+  complaintId String
+  complaint   Complaint   @relation(fields: [complaintId], references: [id])
+
+  action      AdminAction
+  notes       String?
+  createdAt   DateTime    @default(now())
 }

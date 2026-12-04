@@ -39,7 +39,7 @@
     "alreadyHaveAccount": "पहले से खाता है?"
   },
   "dashboard": {
-    "welcomeBack": "वापसी पर स्वागत है",
+    "welcomeName": "वापसी पर स्वागत है, {name}",
     "citizenSubtitle": "आपकी रिपोर्ट्स की स्थिति यहाँ देखें।",
     "totalComplaints": "कुल शिकायतें",
     "active": "सक्रिय",
@@ -56,10 +56,55 @@
     "overdue": "समय सीमा पार",
     "assignedComplaints": "सौंपी गई शिकायतें"
   },
+  "status": {
+    "SUBMITTED": "दर्ज की गई",
+    "IN_PROGRESS": "प्रगति में",
+    "PENDING_VERIFICATION": "आपकी पुष्टि की प्रतीक्षा में",
+    "RESOLVED": "सुलझी हुई",
+    "CLOSED": "बंद",
+    "ESCALATED": "प्रशासक समीक्षा में"
+  },
+  "urgency": {
+    "EMERGENCY": "आपातकालीन",
+    "HIGH": "उच्च",
+    "MEDIUM": "मध्यम",
+    "LOW": "निम्न"
+  },
+  "category": {
+    "Municipal": "नगरपालिका",
+    "Police": "पुलिस",
+    "Women Safety": "महिला सुरक्षा",
+    "Cyber Crime": "साइबर अपराध",
+    "Public Works": "लोक निर्माण",
+    "Sanitation": "स्वच्छता",
+    "General": "सामान्य"
+  },
+  "complaint": {
+    "daysLeft": "{n} दिन शेष",
+    "overdue": "समय सीमा पार",
+    "noComplaintsTitle": "अभी कोई शिकायत नहीं",
+    "noComplaintsDesc": "समस्या दर्ज करने के बाद आप यहाँ उसकी प्रगति देख सकेंगे।",
+    "noAssignedTitle": "कोई शिकायत सौंपी नहीं गई",
+    "noAssignedDesc": "आपके विभाग की नई शिकायतें यहाँ दिखाई देंगी।"
+  },
+  "credits": {
+    "earned": "अर्जित क्रेडिट",
+    "leaderboard": "विभाग लीडरबोर्ड",
+    "noneTitle": "अभी कोई क्रेडिट नहीं",
+    "noneDesc": "समय-सीमा के भीतर शिकायतें सुलझाकर विभागीय क्रेडिट अर्जित करें।",
+    "points": "{n} अंक"
+  },
+  "toast": {
+    "signedIn": "सफलतापूर्वक साइन इन हुए",
+    "accountCreated": "खाता बन गया",
+    "profileUpdated": "प्रोफ़ाइल अपडेट हुई",
+    "genericError": "कुछ गलत हो गया। फिर से प्रयास करें।"
+  },
   "common": {
     "loading": "लोड हो रहा है...",
     "submit": "जमा करें",
     "cancel": "रद्द करें",
+    "save": "बदलाव सहेजें",
     "noResultsTitle": "अभी यहाँ कुछ नहीं है",
     "back": "वापस"
   }

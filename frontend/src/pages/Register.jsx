@@ -5,11 +5,13 @@ import { User, Mail, Lock, Phone, Building2, UserCog, ArrowRight } from "lucide-
 import GlassCard from "../components/common/GlassCard";
 import Button from "../components/common/Button";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useToast } from "../components/common/Toast";
 import axiosInstance from "../api/axiosInstance";
 
 export default function Register() {
   const { register } = useAuth();
+  const { t, tDynamic, language } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -36,11 +38,12 @@ export default function Register() {
     setError("");
     setLoading(true);
     try {
-      const { user } = await register({ ...form, role });
-      showToast("Account created", "success");
+      // preferredLang is saved with the account, using the language picked on the landing page
+      const { user } = await register({ ...form, role, preferredLang: language });
+      showToast(t("toast.accountCreated"), "success");
       navigate(user.role === "AUTHORITY" ? "/authority" : "/dashboard");
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong. Try again.");
+      setError(err.response?.data?.message || t("toast.genericError"));
     } finally {
       setLoading(false);
     }
@@ -52,17 +55,15 @@ export default function Register() {
 
       <GlassCard className="w-full max-w-md" hover={false}>
         <div className="mb-6">
-          <h2 className="font-display font-semibold text-2xl mb-1">Create your account</h2>
-          <p className="text-sm text-ink/60 dark:text-slate-400">
-            Set up access as a citizen or as a department authority.
-          </p>
+          <h2 className="font-display font-semibold text-2xl mb-1">{t("auth.createTitle")}</h2>
+          <p className="text-sm text-ink/60 dark:text-slate-400">{t("auth.registerSubtitle")}</p>
         </div>
 
         {/* Role toggle */}
         <div className="grid grid-cols-2 gap-2 mb-6 p-1 rounded-xl bg-black/5 dark:bg-white/5">
           {[
-            { value: "CITIZEN", label: "Citizen", icon: User },
-            { value: "AUTHORITY", label: "Authority", icon: UserCog },
+            { value: "CITIZEN", label: t("auth.citizen"), icon: User },
+            { value: "AUTHORITY", label: t("auth.authority"), icon: UserCog },
           ].map((opt) => (
             <button
               key={opt.value}
@@ -95,7 +96,7 @@ export default function Register() {
             <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/40" />
             <input
               required
-              placeholder="Full name"
+              placeholder={t("auth.fullName")}
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
@@ -107,7 +108,7 @@ export default function Register() {
             <input
               type="email"
               required
-              placeholder="Email address"
+              placeholder={t("auth.email")}
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
@@ -117,7 +118,7 @@ export default function Register() {
           <div className="relative">
             <Phone size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/40" />
             <input
-              placeholder="Phone number"
+              placeholder={t("auth.phone")}
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
@@ -133,9 +134,9 @@ export default function Register() {
                 onChange={(e) => setForm({ ...form, departmentId: e.target.value })}
                 className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow appearance-none"
               >
-                <option value="">Select department</option>
+                <option value="">{t("auth.department")}</option>
                 {departments.map((d) => (
-                  <option key={d.id} value={d.id}>{d.name}</option>
+                  <option key={d.id} value={d.id}>{tDynamic("category", d.name)}</option>
                 ))}
               </select>
             </div>
@@ -147,7 +148,7 @@ export default function Register() {
               type="password"
               required
               minLength={8}
-              placeholder="Password (min. 8 characters)"
+              placeholder={t("auth.passwordHint")}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-white/70 dark:bg-white/5 border border-black/5 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
@@ -155,14 +156,14 @@ export default function Register() {
           </div>
 
           <Button type="submit" icon={ArrowRight} loading={loading} className="w-full mt-2">
-            Create account
+            {t("auth.createAccount")}
           </Button>
         </form>
 
         <p className="text-center text-sm text-ink/60 dark:text-slate-400 mt-6">
-          Already have an account?{" "}
+          {t("auth.alreadyHaveAccount")}{" "}
           <Link to="/login" className="text-primary font-medium">
-            Sign in
+            {t("auth.signIn")}
           </Link>
         </p>
       </GlassCard>

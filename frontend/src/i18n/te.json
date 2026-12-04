@@ -39,7 +39,7 @@
     "alreadyHaveAccount": "ఇప్పటికే ఖాతా ఉందా?"
   },
   "dashboard": {
-    "welcomeBack": "తిరిగి స్వాగతం",
+    "welcomeName": "తిరిగి స్వాగతం, {name}",
     "citizenSubtitle": "మీ నివేదికల స్థితి ఇక్కడ చూడండి.",
     "totalComplaints": "మొత్తం ఫిర్యాదులు",
     "active": "క్రియాశీలం",
@@ -56,10 +56,55 @@
     "overdue": "గడువు దాటినది",
     "assignedComplaints": "కేటాయించిన ఫిర్యాదులు"
   },
+  "status": {
+    "SUBMITTED": "సమర్పించబడింది",
+    "IN_PROGRESS": "పురోగతిలో",
+    "PENDING_VERIFICATION": "మీ ధృవీకరణ కోసం వేచి ఉంది",
+    "RESOLVED": "పరిష్కరించబడింది",
+    "CLOSED": "మూసివేయబడింది",
+    "ESCALATED": "అడ్మిన్ సమీక్షలో"
+  },
+  "urgency": {
+    "EMERGENCY": "అత్యవసరం",
+    "HIGH": "అధిక",
+    "MEDIUM": "మధ్యస్థం",
+    "LOW": "తక్కువ"
+  },
+  "category": {
+    "Municipal": "మున్సిపల్",
+    "Police": "పోలీస్",
+    "Women Safety": "మహిళా భద్రత",
+    "Cyber Crime": "సైబర్ నేరం",
+    "Public Works": "ప్రజా పనులు",
+    "Sanitation": "పారిశుధ్యం",
+    "General": "సాధారణం"
+  },
+  "complaint": {
+    "daysLeft": "{n} రోజులు మిగిలి ఉన్నాయి",
+    "overdue": "గడువు దాటినది",
+    "noComplaintsTitle": "ఇంకా ఫిర్యాదులు లేవు",
+    "noComplaintsDesc": "మీరు సమస్యను నివేదించిన తర్వాత, దాని పురోగతిని ఇక్కడ ట్రాక్ చేయవచ్చు.",
+    "noAssignedTitle": "ఫిర్యాదులు కేటాయించబడలేదు",
+    "noAssignedDesc": "మీ విభాగానికి కొత్త ఫిర్యాదులు ఇక్కడ కనిపిస్తాయి."
+  },
+  "credits": {
+    "earned": "సంపాదించిన క్రెడిట్‌లు",
+    "leaderboard": "విభాగ లీడర్‌బోర్డ్",
+    "noneTitle": "ఇంకా క్రెడిట్‌లు లేవు",
+    "noneDesc": "గడువులోపు ఫిర్యాదులను పరిష్కరించి విభాగ క్రెడిట్‌లను సంపాదించండి.",
+    "points": "{n} పాయింట్లు"
+  },
+  "toast": {
+    "signedIn": "విజయవంతంగా సైన్ ఇన్ అయ్యారు",
+    "accountCreated": "ఖాతా సృష్టించబడింది",
+    "profileUpdated": "ప్రొఫైల్ నవీకరించబడింది",
+    "genericError": "ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి."
+  },
   "common": {
     "loading": "లోడ్ అవుతోంది...",
     "submit": "సమర్పించండి",
     "cancel": "రద్దు చేయండి",
+    "save": "మార్పులను సేవ్ చేయండి",
     "noResultsTitle": "ఇంకా ఇక్కడ ఏమీ లేదు",
     "back": "వెనుకకు"
   }

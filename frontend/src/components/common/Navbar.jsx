@@ -1,3 +1,5 @@
+
+
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { LogOut, LayoutDashboard, Search, User } from "lucide-react";
@@ -19,18 +21,20 @@ export default function Navbar() {
       className="sticky top-0 z-40 glass border-b border-white/40 dark:border-white/10"
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 font-display font-semibold text-lg">
-          <span className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm">
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <span className="h-9 w-9 rounded-xl2 bg-gradient-to-br from-primary-light to-primary flex items-center justify-center text-white text-base font-bold font-display shadow-glow group-hover:scale-105 transition-transform">
             C
           </span>
-          CivicConnect
+          <span className="font-display font-semibold text-xl tracking-tight text-ink dark:text-white">
+            CivicConnect
+          </span>
         </Link>
 
         <div className="flex items-center gap-3">
           {user && (
             <Link
               to={user.role === "AUTHORITY" ? "/authority" : "/dashboard"}
-              className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-ink/70 dark:text-slate-300 hover:text-primary transition-colors"
+              className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-ink/70 dark:text-slate-300 hover:text-primary transition-colors"
             >
               <LayoutDashboard size={16} />
               {t("nav.dashboard")}
@@ -39,7 +43,7 @@ export default function Navbar() {
           {user?.role === "CITIZEN" && (
             <Link
               to="/lost-found"
-              className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-ink/70 dark:text-slate-300 hover:text-primary transition-colors"
+              className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-ink/70 dark:text-slate-300 hover:text-primary transition-colors"
             >
               <Search size={16} />
               {t("nav.lostFound")}

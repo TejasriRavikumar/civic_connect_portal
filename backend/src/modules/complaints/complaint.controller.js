@@ -46,4 +46,31 @@ async function updateStatus(req, res, next) {
   }
 }
 
-module.exports = { create, myComplaints, departmentComplaints, getOne, updateStatus };
+async function resolve(req, res, next) {
+  try {
+    const updated = await complaintService.submitResolutionProof(req.params.id, req.user, req.body);
+    res.json(updated);
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function confirm(req, res, next) {
+  try {
+    const updated = await complaintService.confirmResolution(req.params.id, req.user.id, req.body);
+    res.json(updated);
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function dispute(req, res, next) {
+  try {
+    const updated = await complaintService.disputeResolution(req.params.id, req.user.id, req.body.reason);
+    res.json(updated);
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { create, myComplaints, departmentComplaints, getOne, updateStatus, resolve, confirm, dispute };

@@ -14,6 +14,7 @@ import LostFound from "./pages/LostFound";
 import LostFoundDetail from "./pages/LostFoundDetail";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function AppLayout({ children }) {
   return (
@@ -52,6 +53,13 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<RoleRoute allowedRoles={["AUTHORITY"]} />}>
           <Route path="/authority" element={<AppLayout><AuthorityDashboard /></AppLayout>} />
+        </Route>
+      </Route>
+
+      {/* Admin only */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<RoleRoute allowedRoles={["ADMIN"]} />}>
+          <Route path="/admin" element={<AppLayout><AdminDashboard /></AppLayout>} />
         </Route>
       </Route>
 

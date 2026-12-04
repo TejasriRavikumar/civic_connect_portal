@@ -5,5 +5,6 @@ const aiController = require("./ai.controller");
 
 router.post("/classify", authenticate, aiController.classify);
 router.get("/summarize/:complaintId", authenticate, aiController.summarize);
+router.post("/intake", authenticate, aiController.intake);
 
 module.exports = router;

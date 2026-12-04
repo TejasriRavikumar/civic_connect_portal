@@ -17,28 +17,42 @@ export const SUPPORTED_LANGUAGES = [
 
 const DICTIONARIES = { en, hi, ta, te, kn };
 
-// Walks a dotted path like "auth.welcomeBack" through the dictionary object
 function resolve(dict, path) {
   return path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), dict);
 }
 
+function format(str, vars) {
+  if (!vars) return str;
+  return str.replace(/\{(\w+)\}/g, (_, key) => (vars[key] !== undefined ? vars[key] : `{${key}}`));
+}
+
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(
-    localStorage.getItem("lang") || "en"
-  );
+  const [language, setLanguage] = useState(localStorage.getItem("lang") || "en");
 
   const selectLanguage = (code) => {
     localStorage.setItem("lang", code);
     setLanguage(code);
   };
 
-  const t = useMemo(() => {
+  const { t, tDynamic } = useMemo(() => {
     const dict = DICTIONARIES[language] || DICTIONARIES.en;
-    return (path) => resolve(dict, path) ?? resolve(DICTIONARIES.en, path) ?? path;
+    const lookup = (path) => resolve(dict, path) ?? resolve(DICTIONARIES.en, path);
+
+    // t("dashboard.welcomeName", { name: "Tej" })
+    const t = (path, vars) => format(lookup(path) ?? path, vars);
+
+    // tDynamic("status", "IN_PROGRESS") -> translated label, or the raw value if none exists
+    const tDynamic = (prefix, value) => {
+      if (value === null || value === undefined) return "";
+      const found = lookup(`${prefix}.${value}`);
+      return typeof found === "string" ? found : value;
+    };
+
+    return { t, tDynamic };
   }, [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, selectLanguage, t }}>
+    <LanguageContext.Provider value={{ language, selectLanguage, t, tDynamic }}>
       {children}
     </LanguageContext.Provider>
   );

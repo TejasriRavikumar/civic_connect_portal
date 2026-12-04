@@ -39,7 +39,7 @@
     "alreadyHaveAccount": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?"
   },
   "dashboard": {
-    "welcomeBack": "ಮತ್ತೆ ಸ್ವಾಗತ",
+    "welcomeName": "ಮತ್ತೆ ಸ್ವಾಗತ, {name}",
     "citizenSubtitle": "ನಿಮ್ಮ ವರದಿಗಳ ಸ್ಥಿತಿಯನ್ನು ಇಲ್ಲಿ ನೋಡಿ.",
     "totalComplaints": "ಒಟ್ಟು ದೂರುಗಳು",
     "active": "ಸಕ್ರಿಯ",
@@ -56,10 +56,55 @@
     "overdue": "ಗಡುವು ಮೀರಿದೆ",
     "assignedComplaints": "ನಿಯೋಜಿಸಲಾದ ದೂರುಗಳು"
   },
+  "status": {
+    "SUBMITTED": "ಸಲ್ಲಿಸಲಾಗಿದೆ",
+    "IN_PROGRESS": "ಪ್ರಗತಿಯಲ್ಲಿದೆ",
+    "PENDING_VERIFICATION": "ನಿಮ್ಮ ಖಚಿತಪಡಿಸುವಿಕೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ",
+    "RESOLVED": "ಪರಿಹರಿಸಲಾಗಿದೆ",
+    "CLOSED": "ಮುಚ್ಚಲಾಗಿದೆ",
+    "ESCALATED": "ನಿರ್ವಾಹಕರ ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ"
+  },
+  "urgency": {
+    "EMERGENCY": "ತುರ್ತು",
+    "HIGH": "ಹೆಚ್ಚು",
+    "MEDIUM": "ಮಧ್ಯಮ",
+    "LOW": "ಕಡಿಮೆ"
+  },
+  "category": {
+    "Municipal": "ಪುರಸಭೆ",
+    "Police": "ಪೊಲೀಸ್",
+    "Women Safety": "ಮಹಿಳಾ ಸುರಕ್ಷತೆ",
+    "Cyber Crime": "ಸೈಬರ್ ಅಪರಾಧ",
+    "Public Works": "ಸಾರ್ವಜನಿಕ ಕಾಮಗಾರಿ",
+    "Sanitation": "ನೈರ್ಮಲ್ಯ",
+    "General": "ಸಾಮಾನ್ಯ"
+  },
+  "complaint": {
+    "daysLeft": "{n} ದಿನ ಬಾಕಿ",
+    "overdue": "ಗಡುವು ಮೀರಿದೆ",
+    "noComplaintsTitle": "ಇನ್ನೂ ದೂರುಗಳಿಲ್ಲ",
+    "noComplaintsDesc": "ನೀವು ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿದ ನಂತರ, ಅದರ ಪ್ರಗತಿಯನ್ನು ಇಲ್ಲಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಬಹುದು.",
+    "noAssignedTitle": "ದೂರುಗಳನ್ನು ನಿಯೋಜಿಸಿಲ್ಲ",
+    "noAssignedDesc": "ನಿಮ್ಮ ಇಲಾಖೆಯ ಹೊಸ ದೂರುಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ."
+  },
+  "credits": {
+    "earned": "ಗಳಿಸಿದ ಕ್ರೆಡಿಟ್‌ಗಳು",
+    "leaderboard": "ಇಲಾಖಾ ಲೀಡರ್‌ಬೋರ್ಡ್",
+    "noneTitle": "ಇನ್ನೂ ಕ್ರೆಡಿಟ್‌ಗಳಿಲ್ಲ",
+    "noneDesc": "ಗಡುವಿನೊಳಗೆ ದೂರುಗಳನ್ನು ಪರಿಹರಿಸಿ ಇಲಾಖಾ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಗಳಿಸಿ.",
+    "points": "{n} ಅಂಕಗಳು"
+  },
+  "toast": {
+    "signedIn": "ಯಶಸ್ವಿಯಾಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ",
+    "accountCreated": "ಖಾತೆ ರಚಿಸಲಾಗಿದೆ",
+    "profileUpdated": "ಪ್ರೊಫೈಲ್ ನವೀಕರಿಸಲಾಗಿದೆ",
+    "genericError": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+  },
   "common": {
     "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
     "submit": "ಸಲ್ಲಿಸಿ",
     "cancel": "ರದ್ದುಮಾಡಿ",
+    "save": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
     "noResultsTitle": "ಇನ್ನೂ ಇಲ್ಲಿ ಏನೂ ಇಲ್ಲ",
     "back": "ಹಿಂದೆ"
   }

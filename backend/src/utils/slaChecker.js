@@ -1,4 +1,3 @@
-// Given a category/urgency, returns the SLA deadline (3–5 days as per requirement)
 function calculateSlaDeadline(urgency = "MEDIUM") {
   const now = new Date();
   const daysMap = {
@@ -12,4 +11,11 @@ function calculateSlaDeadline(urgency = "MEDIUM") {
   return now;
 }
 
-module.exports = { calculateSlaDeadline };
+// Citizen has 48 hours to confirm or dispute a resolution before it auto-confirms
+function calculateConfirmationDeadline() {
+  const now = new Date();
+  now.setHours(now.getHours() + 48);
+  return now;
+}
+
+module.exports = { calculateSlaDeadline, calculateConfirmationDeadline };
